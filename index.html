@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Chinonso! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Landing Page */
+        .landing-page {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing-page h1 {
+            font-size: 4rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .landing-page .subtitle {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .explore-btn {
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Floating balloons */
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        .balloon:nth-child(1) {
+            background: #ff6b9d;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(2) {
+            background: #feca57;
+            left: 30%;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(3) {
+            background: #48dbfb;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        .balloon:nth-child(4) {
+            background: #ff9ff3;
+            left: 70%;
+            animation-delay: 1.5s;
+        }
+
+        .balloon:nth-child(5) {
+            background: #54a0ff;
+            left: 90%;
+            animation-delay: 0.5s;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 50px 20px;
+        }
+
+        .content-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .message-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .message-header h2 {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            font-size: 2rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .birthday-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 50px;
+        }
+
+        .birthday-message p {
+            margin-bottom: 20px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            margin-top: 60px;
+        }
+
+        .gallery-section h3 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #764ba2;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .media-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .media-placeholder:hover {
+            transform: scale(1.05);
+        }
+
+        .media-placeholder.image {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff9ff3 100%);
+        }
+
+        .media-placeholder.video {
+            background: linear-gradient(135deg, #feca57 0%, #ff6348 100%);
+        }
+
+        .media-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .media-label {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .media-instruction {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .footer p {
+            font-size: 1.3rem;
+            margin: 10px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-100px) rotate(5deg);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .landing-page h1 {
+                font-size: 2.5rem;
+            }
+
+            .landing-page .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .content-container {
+                padding: 30px 20px;
+            }
+
+            .message-header h2 {
+                font-size: 2rem;
+            }
+
+            .birthday-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        
+        <h1>🎉 Happy Birthday Chinonso! 🎉</h1>
+        <p class="subtitle">From Your Bestie ❤️</p>
+        <button class="explore-btn" onclick="showMainContent()">Click to Explore</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="content-container">
+            <div class="message-header">
+                <h2>Happy Birthday Chinonso!!!</h2>
+                <div class="heart">❤️💕✨</div>
+            </div>
+
+            <div class="birthday-message">
+                <p><strong>My bestie for life!</strong></p>
+                
+                <p>Today is your day, and I couldn't let it pass without saying something. Even though we've not been talking like before since that our small argument, it doesn't change anything for me.</p>
+
+                <p>I know things got weird, and honestly, I miss you. The vibes ain't complete without my gist partner. That fight was just a moment, our friendship is bigger than that abeg. I'm sorry for my part in it, and I really want us to bounce back like nothing happened.</p>
+
+                <p><strong>You're still my number one girl sha.</strong> 💯</p>
+
+                <p>May this new age bring you everything sweet: plenty money for flexing, peace of mind, good grades/results, and all the happiness your heart can carry.</p>
+
+                <p>I love you bestie. Don't forget you are irreplaceable. Hope we fix things sha and start gisting again like old times.</p>
+
+                <p><strong>Happy birthday to you!!!!!!</strong> 🎂🎈🎁</p>
+            </div>
+
+            <!-- Gallery Section -->
+            <div class="gallery-section">
+                <h3>✨ Our Moments Together ✨</h3>
+                
+                <div class="gallery-grid">
+                    <!-- Image Placeholders - Replace with actual images -->
+                    <img src="ciiz.jpg" style="width:100%; border-radius:15px;">
+
+                   <img src="ciiu.jpg" style="width:100%; border-radius:15px;">
+
+                   <img src="chii.jpg" style="width:100%; border-radius:15px;">
+
+                    <!-- Video Placeholders - Replace with actual videos -->
+                    <video controls style="width:100%; border-radius:15px;">
+  <source src="chi1.mp4">
+</video>
+
+                    <video controls style="width:100%; border-radius:15px;">
+  <source src="cfg.mp4">
+</video>
+
+                    <img src="chix.jpg" style="width:100%; border-radius:15px;">
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>🎊 Wishing you the best birthday ever! 🎊</p>
+                <p>Forever your bestie 💖</p>
+                <p>Let's make more memories together! 🌟</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showMainContent() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
